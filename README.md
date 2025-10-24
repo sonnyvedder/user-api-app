@@ -78,9 +78,8 @@ php artisan test
 # Or Pest tests
 ./vendor/bin/pest
 
-# API Documentation (Swagger / Postman)
+# API Documentation (Swagger)
 Swagger UI → http://localhost:8081/api/documentation
-Postman Collection → postman/UserAPI.postman_collection.json
 
 # Developer Notes
 Use queue:work for email dispatch if Redis is available
