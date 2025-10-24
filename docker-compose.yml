@@ -1,0 +1,41 @@
+version: '3.9'
+
+services:
+  user-api-php:
+    build:
+      context: ./
+      dockerfile: ./docker/Dockerfile
+    container_name: user-api-php
+    restart: always
+    env_file:
+      - .env
+    ports:
+    - "${APP_PORT:-8081}:80"
+    volumes:
+    - ./:/var/www/html
+    depends_on:
+    - user-api-db
+    networks:
+    - user_api_network
+    tty: true
+
+  user-api-db:
+    image: postgres:17
+    container_name: user_api_db
+    ports:
+    - '5440:5432'
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secret}
+    volumes:
+      - user_api_db:/var/lib/postgresql/data
+    networks:
+      - user_api_network
+
+volumes:
+  user_api_db:
+
+networks:
+  user_api_network:
+    driver: bridge
